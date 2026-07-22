@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DemoPage — HTML5 / CSS3 / JavaScript 연습</title>
+  <style>
+    :root{ --accent:#2b8cff; --bg:#f7f9fc; --card:#ffffff; --radius:10px }
+    html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Noto Sans','Malgun Gothic',sans-serif;background:var(--bg);color:#111}
+    header{background:linear-gradient(90deg,var(--accent),#6dd3ff);color:white;padding:28px 24px}
+    header h1{margin:0;font-size:1.4rem}
+    .container{max-width:1100px;margin:20px auto;padding:16px}
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:18px}
+    .card{background:var(--card);border-radius:var(--radius);padding:16px;box-shadow:0 6px 18px rgba(17,24,39,0.06)}
+    nav ul{display:flex;gap:8px;padding:0;margin:8px 0 0;list-style:none}
+    nav a{color:white;text-decoration:none;background:rgba(255,255,255,0.13);padding:6px 10px;border-radius:8px;font-size:0.9rem}
+    section h2{margin-top:0}
+    pre{background:#0b1220;color:#e6eef8;padding:12px;border-radius:8px;overflow:auto}
+    .controls label{display:block;margin:8px 0 2px;font-size:0.9rem}
+    .preview{border-radius:8px;padding:12px;background:linear-gradient(180deg,#fff,#fbfdff);min-height:120px}
+    .btn{display:inline-block;padding:8px 12px;border-radius:8px;background:var(--accent);color:white;text-decoration:none;border:none;cursor:pointer}
+    footer{font-size:0.85rem;color:#555;margin-top:18px;text-align:center}
+    @media (max-width:900px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>DemoPage — HTML5 / CSS3 / JavaScript 학습용 예제</h1>
+      <nav>
+        <ul>
+          <li><a href="#html">HTML</a></li>
+          <li><a href="#css">CSS</a></li>
+          <li><a href="#js">JavaScript</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container grid">
+    <div>
+      <section id="html" class="card">
+        <h2>HTML 기본</h2>
+        <p>HTML은 문서의 구조를 정의합니다. 아래는 간단한 표와 리스트 예제입니다.</p>
+        <pre>&lt;h1&gt;제목&lt;/h1&gt;
+&lt;p&gt;간단한 문단&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;항목 1&lt;/li&gt;
+  &lt;li&gt;항목 2&lt;/li&gt;
+&lt;/ul&gt;
+&lt;table&gt;
+  &lt;tr&gt;&lt;th&gt;제품ID&lt;/th&gt;&lt;th&gt;제품명&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;P0001&lt;/td&gt;&lt;td&gt;TV&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</pre>
+        <p>아래 미리보기 영역은 HTML 요소를 직접 확인할 수 있습니다.</p>
+        <div class="preview" id="htmlPreview">
+          <h3>미리보기 제목</h3>
+          <p>미리보기 문단입니다. HTML 요소의 구조를 확인하세요.</p>
+        </div>
+      </section>
+
+      <section id="css" class="card" style="margin-top:18px">
+        <h2>CSS 기본 (스타일링)</h2>
+        <p>CSS로 색, 여백, 배치 등을 조절합니다. 아래에서 배경색과 글자 크기를 바꿔보세요.</p>
+        <div class="controls">
+          <label for="bgColor">배경 색</label>
+          <input type="color" id="bgColor" value="#ffffff">
+          <label for="fontSize">미리보기 글자 크기: <span id="fontSizeLabel">16</span>px</label>
+          <input type="range" id="fontSize" min="12" max="28" value="16">
+        </div>
+        <div class="preview" id="cssPreview">
+          <p>이 영역의 배경과 글자 크기가 변합니다.</p>
+        </div>
+        <pre>/* 예: .card { border-radius: 10px; box-shadow: 0 6px 18px rgba(0,0,0,0.06); } */</pre>
+      </section>
+
+      <section id="js" class="card" style="margin-top:18px">
+        <h2>JavaScript 기본 (동적 동작)</h2>
+        <p>DOM을 조작하고 이벤트를 처리할 수 있습니다. 버튼을 눌러 카운터를 올려보세요.</p>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="btn" id="incBtn">카운터 +1</button>
+          <button class="btn" id="alertBtn" style="background:#2ecc71">알림 띄우기</button>
+          <div style="margin-left:12px">값: <strong id="count">0</strong></div>
+        </div>
+        <p style="margin-top:12px">간단한 코드 예제:</p>
+        <pre>document.getElementById('incBtn').addEventListener('click', () =&gt; {
+  const el = document.getElementById('count');
+  el.textContent = Number(el.textContent) + 1;
+});</pre>
+      </section>
+
+    </div>
+
+    <aside>
+      <div class="card">
+        <h3>빠른 팁</h3>
+        <ul>
+          <li>HTML: 의미 있는 태그 사용 (&lt;header&gt;, &lt;nav&gt;, &lt;main&gt;, &lt;footer&gt;)</li>
+          <li>CSS: 반응형 디자인에는 미디어 쿼리 사용</li>
+          <li>JS: 가능한 한 DOM 접근을 줄이고 이벤트 위임을 고려</li>
+        </ul>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h3>실행 방법</h3>
+        <p>파일을 브라우저로 열면 됩니다. 또는 간단한 로컬 서버를 실행하세요:</p>
+        <pre>python -m http.server 8000</pre>
+        <p>그런 다음 <code>http://localhost:8000/DemoPage.html</code> 로 엽니다.</p>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h3>작업 상태</h3>
+        <p id="status">준비 완료 — 예제를 확인하세요.</p>
+      </div>
+    </aside>
+
+  </main>
+
+  <footer class="container">
+    <div class="card">이 데모 페이지는 HTML5, CSS3, JavaScript 기초를 연습하기 위한 단일 파일 예제입니다.</div>
+  </footer>
+
+  <script>
+    // CSS controls
+    const bgInput = document.getElementById('bgColor');
+    const fontInput = document.getElementById('fontSize');
+    const fontLabel = document.getElementById('fontSizeLabel');
+    const cssPreview = document.getElementById('cssPreview');
+
+    bgInput.addEventListener('input', (e) => {
+      cssPreview.style.background = e.target.value;
+    });
+
+    fontInput.addEventListener('input', (e) => {
+      const v = e.target.value;
+      fontLabel.textContent = v;
+      cssPreview.style.fontSize = v + 'px';
+    });
+
+    // JavaScript interactivity
+    const incBtn = document.getElementById('incBtn');
+    const alertBtn = document.getElementById('alertBtn');
+    const countEl = document.getElementById('count');
+
+    incBtn.addEventListener('click', () => {
+      countEl.textContent = Number(countEl.textContent) + 1;
+    });
+
+    alertBtn.addEventListener('click', () => {
+      alert('이것은 브라우저의 alert입니다.\nDOM 조작과 이벤트를 연습해보세요.');
+    });
+
+    // 간단한 HTML 미리보기 업데이트 (실습용)
+    const htmlPreview = document.getElementById('htmlPreview');
+    htmlPreview.querySelector('h3').textContent = '미리보기 제목 (동적 변경)';
+  </script>
+</body>
+</html>
