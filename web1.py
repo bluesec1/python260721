@@ -15,11 +15,14 @@ print(soup.prettify())  # HTML 문서를 보기 좋게 출력
 
 #태그 내부에 문자열만 추출
 #<p>  문자열  </p>
+f = open("output.txt", "w", encoding="utf-8")
 for item in soup.find_all("p"):
     title = item.text.strip()  # 문자열 양쪽 공백 제거
     #치환
     title = title.replace("\n", "")  # 개행 문자 제거
     print(title)
-    page.write(title + "\n")  # 파일에 저장
+    f.write(title + "\n")  # 파일에 저장
 
-page.close()  # 파일 닫기
+    
+f.close()  # 파일 닫기
+
